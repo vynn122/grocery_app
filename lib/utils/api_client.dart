@@ -4,8 +4,6 @@ import 'package:grocery_app/service/storage/token_storage.dart';
 
 class ApiClient {
   final TokenStorage _tokenStorage = TokenStorage();
-  // Future<String?> get token => _tokenStorage.getToken();
-
   final Dio _dio = Dio(
     BaseOptions(
       baseUrl: Envconfig.apiBaseUrl,
@@ -26,24 +24,20 @@ class ApiClient {
     try {
       Options options = Options(
         method: method,
-
         headers: {
           "Authorization": "Bearer ${await _tokenStorage.getToken()}",
           "Accept": "application/json",
           if (headers != null) ...headers,
         },
       );
-
       // JSON Request
       if (data is Map) {
         options.contentType = "application/json";
       }
-
       // FormData Request
       if (data is FormData) {
         options.contentType = "multipart/form-data";
       }
-
       final response = await _dio.request(
         endpoint,
         data: data,

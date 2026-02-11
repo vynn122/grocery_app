@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:grocery_app/constants/constant.dart';
 import 'package:grocery_app/pages/checkout_page.dart';
+import 'package:grocery_app/pages/main_page.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 // import 'package:url_launcher/url_launcher.dart';
 
 class KHQRPaymentPage extends StatefulWidget {
@@ -44,6 +46,27 @@ class _KHQRPaymentPageState extends State<KHQRPaymentPage> {
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (remainingSeconds <= 0) {
         timer.cancel();
+
+        if (mounted) {
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (context) => AlertDialog(
+              title: const Text("QR Expired"),
+              content: const Text("This KHQR code has expired."),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    // Get.back();
+                    Get.offAll(() => MainPage());
+                  },
+                  child: const Text("OK"),
+                ),
+              ],
+            ),
+          );
+        }
       } else {
         setState(() => remainingSeconds--);
       }
@@ -71,7 +94,6 @@ class _KHQRPaymentPageState extends State<KHQRPaymentPage> {
 
         final value = qr.substring(start, end);
 
-        // Tag 59 = Merchant Name
         if (tag == "59") return value;
 
         i = end;
@@ -119,7 +141,6 @@ class _KHQRPaymentPageState extends State<KHQRPaymentPage> {
           children: [
             const SizedBox(height: 10),
 
-            // CARD
             Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -134,7 +155,6 @@ class _KHQRPaymentPageState extends State<KHQRPaymentPage> {
               ),
               child: Column(
                 children: [
-                  // Red header
                   Container(
                     width: double.infinity,
                     height: 70,
@@ -207,7 +227,6 @@ class _KHQRPaymentPageState extends State<KHQRPaymentPage> {
 
             const SizedBox(height: 24),
 
-            // Divider + OR
             Row(
               children: const [
                 Expanded(child: Divider()),
@@ -226,9 +245,33 @@ class _KHQRPaymentPageState extends State<KHQRPaymentPage> {
                 onPressed: remainingSeconds <= 0
                     ? null
                     : () async {
-                        // final url = Uri.parse(widget.deepLink);
-                        // await launchUrl(url, mode: LaunchMode.externalApplication);
+                        try {
+                          final encodedDeepLink = Uri.encodeFull(widget.deepLink);
+                          final url = Uri.parse(encodedDeepLink);
+
+                          if (await canLaunchUrl(url)) {
+                            await launchUrl(url, mode: LaunchMode.externalApplication);
+                          } else {
+                            final playStoreUrl = Uri.parse(
+                              "https://play.google.com/store/apps/details?id=com.nbc.bakong",
+                            );
+                            if (await canLaunchUrl(playStoreUrl)) {
+                              await launchUrl(playStoreUrl, mode: LaunchMode.externalApplication);
+                            } else {
+                              Get.snackbar("Error", "Cannot open Bakong app or Play Store.");
+                              // ScaffoldMessenger.of(context).showSnackBar(
+                              //   const SnackBar(
+                              //     content: Text("Cannot open Bakong app or Play Store."),
+                              //   ),
+                              // );
+                            }
+                          }
+                        } catch (e) {
+                          log("Error launching Bakong: $e");
+                          Get.snackbar("Error", "Error opening Bakong app.");
+                        }
                       },
+
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Constant.primaryColor,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

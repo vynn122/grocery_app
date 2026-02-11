@@ -17,11 +17,9 @@ class AuthApi {
       final response = await http.post(
         headers: {"Content-Type": "application/json"},
         url,
-        // convert dart to json object
         body: jsonEncode({"email": email, "password": password}),
       );
       if (response.statusCode == 201) {
-        // convert json to dart object
         final token = jsonDecode(response.body)['token'];
         log("JWT_TOKEN: $token");
       } else {
@@ -74,20 +72,6 @@ class AuthApi {
     }
   }
 
-  // Future<Map<String, dynamic>> register(String username, String email, String password) async {
-  //   try {
-  //     final response = await _api.request(endpoint: "register", method: "POST");
-  //     if (response.statusCode == 200) {
-  //       return response.data;
-  //     } else {
-  //       log("Register Failed : ${response.data['message']}");
-  //       return {};
-  //     }
-  //   } catch (err) {
-  //     log("Error Register: $err");
-  //     return {};
-  //   }
-  // }
   Future<Map<String, dynamic>> register(String email, String username, String password) async {
     try {
       final response = await _api.request(

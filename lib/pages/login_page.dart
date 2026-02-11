@@ -91,10 +91,7 @@ class _LoginPageState extends State<LoginPage> {
                       borderRadius: BorderRadius.circular(16),
                       child: Padding(
                         padding: const EdgeInsets.all(0.0),
-                        child: Image.asset(
-                          "assets/images/logo/logo.png",
-                          fit: BoxFit.contain, // Keeps the logo proportional
-                        ),
+                        child: Image.asset("assets/images/logo/logo.png", fit: BoxFit.contain),
                       ),
                     ),
                   ),

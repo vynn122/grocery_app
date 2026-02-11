@@ -11,6 +11,7 @@ import 'package:grocery_app/pages/home_page.dart';
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
+  static bool promoShown = false;
 
   @override
   State<MainPage> createState() => _MainPageState();
@@ -47,15 +48,18 @@ class _MainPageState extends State<MainPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      showAwesomePromoDialog(context, "KHMER");
+      if (!MainPage.promoShown) {
+        MainPage.promoShown = true;
 
-      Future.delayed(const Duration(seconds: 3), () {
-        if (!mounted) return;
+        showAwesomePromoDialog(context, "KHMER");
 
-        if (Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
-      });
+        Future.delayed(const Duration(seconds: 3), () {
+          if (!mounted) return;
+          if (Navigator.of(context).canPop()) {
+            Navigator.of(context).pop();
+          }
+        });
+      }
     });
   }
 

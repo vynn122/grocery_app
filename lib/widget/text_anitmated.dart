@@ -1,6 +1,10 @@
+import 'dart:developer';
+
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:grocery_app/constants/constant.dart';
+import 'package:grocery_app/pages/product_page.dart';
 
 Widget TextAnimated(List<String>? titles) {
   if (titles == null || titles.isEmpty) {
@@ -69,7 +73,9 @@ Widget TextAnimated(List<String>? titles) {
 
         // See all button
         GestureDetector(
-          onTap: () {},
+          onTap: () {
+            Get.to(() => ProductPage());
+          },
           child: Row(
             children: [
               Text(

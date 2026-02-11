@@ -50,6 +50,7 @@ dependencies:
   geocoding: ^4.0.0
   url_launcher: ^6.3.2
   pinput: ^6.0.1
+  flutter_launcher_icons: ^0.14.4
   # url_launcher: ^6.3.2
 dev_dependencies:
   flutter_test:
@@ -78,6 +79,10 @@ flutter:
     - assets/icons/
     - assets/icons/account_icons/
     - assets/icons/order_accepted_icon.svg
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo/grocery.png"
 
   # To add assets to your application, add an assets section, like this:
   # assets:

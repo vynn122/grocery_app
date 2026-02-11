@@ -22,6 +22,8 @@ class _EditProfileState extends State<EditProfile> {
 
   final ImagePicker _picker = ImagePicker();
   final AuthController authController = Get.find<AuthController>();
+  final isChanged = false.obs;
+
   @override
   void initState() {
     super.initState();
@@ -32,6 +34,14 @@ class _EditProfileState extends State<EditProfile> {
       _oldImageUrl = user.picture;
       emailcontroller.text = user.email ?? '';
     }
+
+    nameController.addListener(() {
+      if (nameController.text.trim() != (user?.username ?? '') || _profileImage != null) {
+        isChanged.value = true;
+      } else {
+        isChanged.value = false;
+      }
+    });
   }
 
   Future<void> _showImageSourceSelector() async {
@@ -76,6 +86,7 @@ class _EditProfileState extends State<EditProfile> {
         setState(() {
           _profileImage = File(pickedFile.path);
         });
+        isChanged.value = true;
       }
     } catch (e) {
       debugPrint("Image picker error: $e");
@@ -233,23 +244,27 @@ class _EditProfileState extends State<EditProfile> {
                 width: double.infinity,
                 height: 55,
                 child: ElevatedButton(
-                  onPressed: () async {
-                    final res = await authController.editProfile(
-                      nameController.text.trim(),
-                      _profileImage?.path,
-                    );
-                    log(res.toString());
+                  onPressed: isChanged.value
+                      ? () async {
+                          isLoading.value = true;
+                          final res = await authController.editProfile(
+                            nameController.text.trim(),
+                            _profileImage?.path,
+                          );
+                          isLoading.value = false;
 
-                    if (res['success'] == true) {
-                      Get.back();
-                      Get.snackbar("Success", "Profile updated");
-                    } else {
-                      Get.snackbar("Error", res['message'] ?? "Update failed");
-                    }
-                  },
-
+                          if (res['success'] == true) {
+                            Get.back();
+                            Get.snackbar("Success", "Profile updated");
+                          } else {
+                            Get.snackbar("Error", res['message'] ?? "Update failed");
+                          }
+                        }
+                      : null, // disable button if nothing changed
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Constant.primaryColor,
+                    backgroundColor: isChanged.value
+                        ? Constant.primaryColor
+                        : Colors.grey.shade400, // disabled color
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
                   child: isLoading.value
@@ -265,6 +280,44 @@ class _EditProfileState extends State<EditProfile> {
                 ),
               ),
             ),
+
+            // Obx(
+            //   () => SizedBox(
+            //     width: double.infinity,
+            //     height: 55,
+            //     child: ElevatedButton(
+            //       onPressed: () async {
+            //         final res = await authController.editProfile(
+            //           nameController.text.trim(),
+            //           _profileImage?.path,
+            //         );
+            //         log(res.toString());
+
+            //         if (res['success'] == true) {
+            //           Get.back();
+            //           Get.snackbar("Success", "Profile updated");
+            //         } else {
+            //           Get.snackbar("Error", res['message'] ?? "Update failed");
+            //         }
+            //       },
+
+            //       style: ElevatedButton.styleFrom(
+            //         backgroundColor: Constant.primaryColor,
+            //         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            //       ),
+            //       child: isLoading.value
+            //           ? const CircularProgressIndicator(color: Colors.white)
+            //           : const Text(
+            //               "Save Changes",
+            //               style: TextStyle(
+            //                 fontSize: 16,
+            //                 fontWeight: FontWeight.bold,
+            //                 color: Colors.white,
+            //               ),
+            //             ),
+            //     ),
+            //   ),
+            // ),
           ],
         ),
       ),

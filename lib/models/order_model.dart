@@ -30,29 +30,6 @@ class OrderModel {
   }
 }
 
-// class OrderItem {
-//   final Product product;
-//   final int quantity;
-//   final double price;
-//   final bool isReviewed; // NEW FIELD
-
-//   OrderItem({
-//     required this.product,
-//     required this.quantity,
-//     required this.price,
-//     this.isReviewed = false,
-//   });
-
-//   factory OrderItem.fromJson(Map<String, dynamic> json) {
-//     return OrderItem(
-//       product: Product.fromJson(json['productId']),
-//       quantity: json['quantity'],
-//       price: (json['price'] as num).toDouble(),
-//       isReviewed: json['isReviewed'] ?? false,
-//     );
-//   }
-// }
-
 class OrderItem {
   final Product product;
   final int quantity;
@@ -63,15 +40,14 @@ class OrderItem {
     required this.product,
     required this.quantity,
     required this.price,
-    bool isReviewed = false, // normal bool input
-  }) : isReviewed = isReviewed.obs; // convert to RxBool
+    bool isReviewed = false,
+  }) : isReviewed = isReviewed.obs;
 
   factory OrderItem.fromJson(Map<String, dynamic> json) {
     return OrderItem(
       product: Product.fromJson(json['productId']),
       quantity: json['quantity'],
       price: (json['price'] as num).toDouble(),
-      // convert API response (object with _id or null) to bool
       isReviewed: (json['isReviewed']),
     );
   }

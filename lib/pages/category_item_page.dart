@@ -33,17 +33,17 @@ class _CategoryItemPageState extends State<CategoryItemPage> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         centerTitle: true,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: IconButton(
-              icon: Icon(Icons.sort_sharp),
-              onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => (FilterPage())));
-              },
-            ),
-          ),
-        ],
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.symmetric(horizontal: 10),
+        //     child: IconButton(
+        //       icon: Icon(Icons.sort_sharp),
+        //       onPressed: () {
+        //         Navigator.push(context, MaterialPageRoute(builder: (context) => (FilterPage())));
+        //       },
+        //     ),
+        //   ),
+        // ],
         leading: IconButton(
           onPressed: () {
             Navigator.pop(context);

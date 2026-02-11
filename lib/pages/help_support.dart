@@ -28,16 +28,13 @@ class HelpSupport extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             _buildFaqItem(
-              "How do I add a transaction?",
-              "Click the orange '+' button at the bottom center of the screen.",
+              "How do I buy?",
+              "Click the green '+' button at the bottom right of the product",
             ),
+            _buildFaqItem("Can I Find Shop Location?", "Yes, go to Account > Shop Address ."),
             _buildFaqItem(
-              "Can I export my data?",
-              "Yes, go to Profile > Export Data to download CSV or PDF.",
-            ),
-            _buildFaqItem(
-              "Is my data safe?",
-              "Yes, your data is secured with Supabase Row Level Security.",
+              "Can I Change Profile?",
+              "Yes, Go to Account > Edit Profile or The Pen(icon) next to profile ",
             ),
             const SizedBox(height: 30),
             const Text(

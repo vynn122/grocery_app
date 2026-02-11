@@ -43,7 +43,6 @@ class _VerificationOtpPageState extends State<VerificationOtpPage> {
 
   void resendCode() {
     startCountdown();
-    // TODO: call resend OTP API here
   }
 
   Future<void> onSubmit([String? otp]) async {
@@ -105,7 +104,6 @@ class _VerificationOtpPageState extends State<VerificationOtpPage> {
 
             const SizedBox(height: 30),
 
-            /// 🔐 Pinput
             Center(
               child: Pinput(
                 length: 6,
@@ -123,7 +121,7 @@ class _VerificationOtpPageState extends State<VerificationOtpPage> {
                     border: Border.all(color: Colors.red, width: 2),
                   ),
                 ),
-                onCompleted: onSubmit, // auto submit
+                onCompleted: onSubmit,
               ),
             ),
           ],

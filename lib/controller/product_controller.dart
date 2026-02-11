@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 import 'package:grocery_app/models/product.dart';
@@ -7,7 +8,10 @@ class ProductController extends GetxController {
   final ProductService productService = ProductService();
   @override
   void onInit() {
-    fetchProducts();
+    // fetchProducts();
+    if (products.isEmpty) {
+      fetchProducts();
+    }
     super.onInit();
   }
 
@@ -21,13 +25,50 @@ class ProductController extends GetxController {
   final isSearchLoading = false.obs;
   final searchProducts = <Product>[].obs;
 
+  final hasMore = true.obs;
+  final ScrollController horizontalController = ScrollController();
+  int page = 1;
+  final int limit = 6;
+
+  ScrollController scrollController = ScrollController();
+
   Future<void> fetchProducts({bool refresh = false}) async {
+    if (isProductsLoading.value || !hasMore.value) return;
+
+    if (refresh) {
+      page = 1;
+      hasMore.value = true;
+      products.clear();
+    }
+
     isProductsLoading(true);
-    // await Future.delayed(Duration(seconds: 10));
-    final res = await productService.fetchProducts(sort: sort);
-    products.assignAll(res);
+    await Future.delayed(const Duration(seconds: 2));
+
+    final res = await productService.fetchProducts(page: page, limit: limit);
+
+    products.addAll(res);
+
+    if (res.length < limit) {
+      hasMore.value = false;
+    } else {
+      page++;
+    }
+
     isProductsLoading(false);
   }
+
+  @override
+  void onClose() {
+    scrollController.dispose();
+    super.onClose();
+  }
+  // Future<void> fetchProducts({bool refresh = false}) async {
+  //   isProductsLoading(true);
+  //   // await Future.delayed(Duration(seconds: 10));
+  //   final res = await productService.fetchProducts(sort: sort);
+  //   products.assignAll(res);
+  //   isProductsLoading(false);
+  // }
 
   Future<void> fetchProductsByCategory({required String categoryId}) async {
     isProductByCateLoading(true);

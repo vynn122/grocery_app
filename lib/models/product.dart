@@ -41,31 +41,6 @@ class Product {
     this.updatedAt,
   });
 
-  // factory Product.fromJson(Map<String, dynamic> json) {
-  //   return Product(
-  //     id: json['_id'] ?? json['id'],
-  //     name: json['name'],
-  //     description: json['description'],
-  //     image: (json['image'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
-  //     price: (json['price'] ?? 0).toDouble(),
-  //     finalPrice: (json['finalPrice'] ?? json['price'] ?? 0).toDouble(),
-  //     stock: (json['stock'] ?? 0).toInt(),
-  //     sold: (json['sold'] ?? 0).toInt(),
-  //     discount: (json['discount'] ?? 0).toInt(),
-  //     unit: json['unit'] ?? "",
-  //     rating: (json['rating'] ?? 0).toDouble(),
-  //     // sku: json['sku'],
-  //     category: json['category'] != null
-  //         ? Category.fromJson(json['category'])
-  //         : Category(id: '', name: 'Unknown', image: '', description: '', status: false),
-  //     brand: json['brand'] != null
-  //         ? Brand.fromJson(json['brand'])
-  //         : Brand(id: '', name: 'Unknown', image: '', orginCountry: '', description: ''),
-  //     tags: (json['tags'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
-  //     createdAt: json['createdAt'] != null ? DateTime.parse(json['createdAt']) : null,
-  //     updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : null,
-  //   );
-  // }
   factory Product.empty() {
     return Product(
       id: '',
@@ -88,12 +63,10 @@ class Product {
   }
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json['_id'] ?? json['id'] ?? '', // default empty string
-      name: json['name'] ?? 'Unknown Product', // default
-      description: json['description'], // nullable
-      image: (json['image'] as List<dynamic>? ?? [])
-          .map((e) => e.toString())
-          .toList(), // empty list if null
+      id: json['_id'] ?? json['id'] ?? '',
+      name: json['name'] ?? 'Unknown Product',
+      description: json['description'],
+      image: (json['image'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
       price: (json['price'] ?? 0).toDouble(),
       finalPrice: (json['finalPrice'] ?? json['price'] ?? 0).toDouble(),
       stock: (json['stock'] ?? 0).toInt(),
@@ -101,12 +74,6 @@ class Product {
       discount: (json['discount'] ?? 0).toInt(),
       unit: json['unit'] ?? "",
       rating: (json['rating'] ?? 0).toDouble(),
-      // category: json['category'] != null
-      //     ? Category.fromJson(json['category'])
-      //     : Category(id: '', name: 'Unknown', image: '', description: '', status: false),
-      // brand: json['brand'] != null
-      //     ? Brand.fromJson(json['brand'])
-      //     : Brand(id: '', name: 'Unknown', image: '', originCountry: '', description: ''),
       category: json['category'] is Map
           ? Category.fromJson(json['category'])
           : (json['category'] is String

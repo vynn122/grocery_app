@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:grocery_app/pages/main_page.dart';
 import 'package:grocery_app/widget/primary_button.dart';
 
 class OrderAcceptedPage extends StatefulWidget {
@@ -20,9 +22,7 @@ class _OrderAcceptedPageState extends State<OrderAcceptedPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Center(
-              child: SvgPicture.asset("assets/icons/order_accepted_icon.svg"),
-            ),
+            Center(child: SvgPicture.asset("assets/icons/order_accepted_icon.svg")),
             SizedBox(height: 40),
             Text(
               "You Order Has Been \nAccepted",
@@ -33,11 +33,7 @@ class _OrderAcceptedPageState extends State<OrderAcceptedPage> {
             Text(
               textAlign: TextAlign.center,
               "Your item has been placed and is on \nit's way to being processed",
-              style: TextStyle(
-                fontSize: 18,
-                color: Colors.grey,
-                fontWeight: FontWeight.w600,
-              ),
+              style: TextStyle(fontSize: 18, color: Colors.grey, fontWeight: FontWeight.w600),
             ),
           ],
         ),
@@ -47,21 +43,23 @@ class _OrderAcceptedPageState extends State<OrderAcceptedPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            PrimaryButton(text: "Track Order", onPressed: () {}),
-            SizedBox(height: 10),
-            TextButton(
-              style: TextButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                minimumSize: Size(double.infinity, 60),
-              ),
-              onPressed: () {},
-              child: Text(
-                "Back to home",
-                style: TextStyle(color: Colors.black, fontSize: 18),
-              ),
+            PrimaryButton(
+              text: "Back to home",
+              onPressed: () {
+                Get.offAll(() => MainPage());
+              },
             ),
+            // SizedBox(height: 10),
+            // TextButton(
+            //   style: TextButton.styleFrom(
+            //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            //     minimumSize: Size(double.infinity, 60),
+            //   ),
+            //   onPressed: () {
+            //     Get.offAll(() => MainPage());
+            //   },
+            //   child: Text("Back to home", style: TextStyle(color: Colors.black, fontSize: 18)),
+            // ),
           ],
         ),
       ),

@@ -13,7 +13,7 @@ class PaymentController extends GetxController {
   Rx<PaymentMethod?> selectedMethod = Rx<PaymentMethod?>(null);
   var paymentData = Rxn<Map<String, dynamic>>();
   var isLoading = false.obs;
-  RxInt countdown = 300.obs; // 5 minutes
+  RxInt countdown = 300.obs;
   Timer? _countdownTimer;
   Timer? _pollingTimer;
 
@@ -35,16 +35,13 @@ class PaymentController extends GetxController {
     );
 
     if (payment != null) {
-      paymentData.value = payment; // store in Rx
+      paymentData.value = payment;
       log("Payment created: ${paymentData.value!['payment']['qr']}");
 
-      // Start countdown timer
       startCountdown(300);
 
-      // Start polling payment status
       startPolling();
 
-      // Navigate to KHQR page immediately
       Get.to(
         () => KHQRPaymentPage(
           qr: paymentData.value!['payment']['qr'],

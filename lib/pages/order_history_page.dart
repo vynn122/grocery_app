@@ -59,7 +59,6 @@ class OrderHistoryPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // 🔹 Header: Order Number & Status Badge
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -199,8 +198,6 @@ class OrderHistoryPage extends StatelessWidget {
                                   Text("x${item.quantity}", style: const TextStyle(fontSize: 12)),
 
                                   const SizedBox(height: 6),
-
-                                  // REVIEW BUTTON PER PRODUCT
                                   Obx(
                                     () => item.isReviewed.value
                                         ? const Text(
@@ -213,10 +210,14 @@ class OrderHistoryPage extends StatelessWidget {
                                         : InkWell(
                                             onTap: () {
                                               Get.bottomSheet(
-                                                AddReviewSheet(productId: item.product.id),
+                                                AddReviewSheet(
+                                                  productId: item.product.id,
+                                                  onSuccess: () {
+                                                    item.isReviewed.value = true;
+                                                  },
+                                                ),
                                                 isScrollControlled: true,
                                               );
-                                              item.isReviewed.value = true;
                                             },
                                             child: Text(
                                               "Review",
@@ -236,7 +237,6 @@ class OrderHistoryPage extends StatelessWidget {
 
                       const SizedBox(height: 14),
 
-                      // 🔹 Footer: Total items & Price
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -254,7 +254,7 @@ class OrderHistoryPage extends StatelessWidget {
 
                       // const SizedBox(height: 10),
 
-                      // // 🔹 Action Button
+                      // // Action Button
                       // Align(
                       //   alignment: Alignment.centerRight,
                       //   child: OutlinedButton.icon(

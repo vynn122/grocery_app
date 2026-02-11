@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:grocery_app/constants/constant.dart';
 import 'package:grocery_app/controller/payment_controller.dart';
 import 'package:grocery_app/pages/khqr_payment_page.dart';
 import 'package:grocery_app/widget/Payment_QR_Dialog.dart';
@@ -56,34 +57,30 @@ class PaymentPage extends StatelessWidget {
               padding: const EdgeInsets.all(16.0),
 
               child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  backgroundColor: canPay ? null : Colors.grey, // Visual feedback
-                ),
+                // style: ElevatedButton.styleFrom(
+                //   minimumSize: const Size(double.infinity, 50),
+                //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                //   backgroundColor: canPay ? null : Colors.grey,
+                // ),
                 onPressed: (controller.isLoading.value || !canPay)
                     ? null
                     : () async {
                         await controller.createPayment(orderId: orderId);
-
-                        // final payment = controller.paymentData.value;
-                        // if (payment?['payment'] != null) {
-                        //   Get.to(
-                        //     () => KHQRPaymentPage(
-                        //       qrData: payment!['payment']['qr'],
-                        //       expirationTimestamp: payment['payment']['expiration'],
-                        //     ),
-                        //   );
-                        // } else {
-                        //   Get.snackbar("Error", "Payment QR not available");
-                        // }
                       },
-
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(double.infinity, 50),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  backgroundColor: canPay ? Constant.primaryColor : Colors.grey,
+                ),
                 child: controller.isLoading.value
                     ? const CircularProgressIndicator(color: Colors.white)
                     : const Text(
                         "Pay Now",
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
               ),
             ),
@@ -102,7 +99,7 @@ class PaymentPage extends StatelessWidget {
     final bool isSelected = controller.selectedMethod.value == method;
 
     return Opacity(
-      opacity: isAvailable ? 1.0 : 0.5, // Grey out unavailable options
+      opacity: isAvailable ? 1.0 : 0.5,
       child: Card(
         elevation: isAvailable ? 4 : 2,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -116,7 +113,7 @@ class PaymentPage extends StatelessWidget {
                 "Coming Soon",
                 "This payment method will be available soon.",
                 snackPosition: SnackPosition.BOTTOM,
-                backgroundColor: Colors.orange.shade600,
+                backgroundColor: Constant.primaryColor,
                 colorText: Colors.white,
                 margin: const EdgeInsets.all(16),
                 duration: const Duration(seconds: 2),
@@ -127,7 +124,6 @@ class PaymentPage extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             child: Row(
               children: [
-                // Logo on the left
                 Container(
                   width: 60,
                   height: 60,
@@ -144,7 +140,6 @@ class PaymentPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
-                // Name in the middle
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,13 +153,12 @@ class PaymentPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Radio on the right (only visible/active for available methods)
                 if (isAvailable)
                   Radio<PaymentMethod>(
                     value: method,
                     groupValue: controller.selectedMethod.value,
                     onChanged: (val) => controller.selectPayment(val!),
-                    activeColor: Colors.green,
+                    activeColor: Constant.primaryColor,
                   )
                 else
                   const Icon(Icons.lock_outline, color: Colors.grey),

@@ -5,7 +5,6 @@ import 'package:grocery_app/utils/api_client.dart';
 class PaymentService {
   final ApiClient _api = ApiClient();
 
-  /// Create KHQR payment for an order
   Future<Map<String, dynamic>?> createPayment({
     required String orderId,
 

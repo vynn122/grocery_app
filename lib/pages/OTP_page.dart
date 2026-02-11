@@ -57,7 +57,6 @@ class _OtpPageState extends State<OtpPage> {
 
             const SizedBox(height: 48),
 
-            /// 🔐 Pinput OTP
             Pinput(
               length: _otpLength,
               controller: _otpController,

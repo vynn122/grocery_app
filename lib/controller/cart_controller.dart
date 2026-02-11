@@ -200,12 +200,14 @@ import 'package:grocery_app/models/cart.dart';
 import 'package:grocery_app/pages/payment_page.dart';
 import 'package:grocery_app/service/api/cart_service.dart';
 
+// here price is in KHR the comment on the top in USD
+
 class CartController extends GetxController {
   final CartService cartService = CartService();
   Rx<Cart> cart = Cart.empty().obs;
-  final discount = 0.obs; // int
+  final discount = 0.obs;
   final promoCodeController = TextEditingController().obs;
-  final total = 0.obs; // int
+  final total = 0.obs;
   final appliedPromo = Rx<Map<String, dynamic>?>(null);
 
   final isLoadingFetchCard = false.obs;
@@ -222,7 +224,7 @@ class CartController extends GetxController {
     cart.refresh();
   }
 
-  final subTotal = 0.obs; // int
+  final subTotal = 0.obs;
 
   Future<void> getSubTotal() async {
     int total = 0;
@@ -235,7 +237,6 @@ class CartController extends GetxController {
   }
 
   void cancelPromoCode() {
-    // Clear text field
     promoCodeController.value.clear();
     appliedPromo.value = null;
     // Reset discount
@@ -252,7 +253,7 @@ class CartController extends GetxController {
 
     final result = await cartService.applyPromoCode(promoCodeController.value.text);
 
-    appliedPromo.value = result; // remember promo
+    appliedPromo.value = result;
 
     _recalculateDiscount();
   }
@@ -356,7 +357,6 @@ class CartController extends GetxController {
         final orderId = res['orderId'];
         log("Order created: $orderId");
 
-        // Navigate to payment page
         Get.to(() => PaymentPage(orderId: orderId));
       } else {
         Get.snackbar("Error", res?['message'] ?? "Failed to create order");

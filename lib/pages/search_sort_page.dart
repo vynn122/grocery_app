@@ -28,6 +28,9 @@ class _SearchSortPageState extends State<SearchSortPage> {
   void initState() {
     super.initState();
     _debouncer = Debouncer();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      productController.searchProduct(query: '');
+    });
 
     // allItems = List.from(items);
 
